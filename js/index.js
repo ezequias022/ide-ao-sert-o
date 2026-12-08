@@ -55,6 +55,7 @@ async function carregarProximoEvento() {
 function mostrarSemEvento() {
   const secao = document.getElementById('proximo-evento')
   secao.classList.add('sem-evento')
+  document.getElementById('ultimo-impacto')?.removeAttribute('hidden') // NOVO: mostra o bloco "Último impacto"
   secao.querySelector('.section-label').textContent = 'Fique atento'
   secao.querySelector('.section-title').textContent = 'O próximo impacto já está no coração de Deus'
 
