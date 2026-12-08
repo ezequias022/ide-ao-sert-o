@@ -26,6 +26,7 @@ async function verificarLogin() {
       </div>`
   }
 }
+
 // Carregar próximo evento
 async function carregarProximoEvento() {
   const { data, error } = await supabase
@@ -37,10 +38,7 @@ async function carregarProximoEvento() {
     .single()
 
   if (error || !data) {
-    document.getElementById('evento-nome').textContent = 'Em breve novo evento!'
-    document.getElementById('evento-data').textContent = 'Fique de olho nas novidades'
-    document.getElementById('evento-local').textContent = 'Sertão nordestino'
-    document.getElementById('evento-descricao').textContent = 'Novos impactos evangelísticos estão sendo planejados.'
+    mostrarSemEvento()
     return
   }
 
@@ -53,10 +51,51 @@ async function carregarProximoEvento() {
   document.getElementById('evento-descricao').textContent = data.descricao
 }
 
+// Visual da seção quando não existe evento ativo
+function mostrarSemEvento() {
+  const secao = document.getElementById('proximo-evento')
+  secao.querySelector('.section-label').textContent = 'Fique atento'
+  secao.querySelector('.section-title').textContent = 'O próximo impacto já está no coração de Deus'
+
+  const mensagemZap = encodeURIComponent('Olá! Quero ser avisado(a) do próximo impacto evangelístico da Missão Ide ao Sertão.')
+
+  const iconeInstagram = `
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+      <circle cx="12" cy="12" r="4"></circle>
+      <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+    </svg>`
+
+  const info = secao.querySelector('.evento-destaque-info')
+  info.innerHTML = `
+    <h3 style="text-align:left;">Em breve novo evento!</h3>
+    <blockquote style="border-left:3px solid var(--amarelo);padding:0.2rem 0 0.2rem 1rem;margin:0 0 1.5rem;">
+      <p style="font-family:'EB Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--texto);line-height:1.5;margin:0 0 0.3rem;">"Intão disse Jesus: na verdade a roça é grande, mas os cabra macho são bem pouquim."</p>
+      <cite style="font-style:normal;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--terracota);">Mateus 9:37</cite>
+    </blockquote>
+    <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+      <a href="https://wa.me/5574998109982?text=${mensagemZap}" target="_blank" rel="noopener" class="btn-primary" style="margin:0;">Quero ser avisado do próximo impacto</a>
+      <a href="https://www.instagram.com/missaoideaosertao" target="_blank" rel="noopener"
+         style="display:inline-flex;align-items:center;gap:0.5rem;background:var(--marrom);color:var(--amarelo);border:2px solid var(--marrom);padding:0.8rem 1.6rem;border-radius:4px;font-weight:600;font-size:0.95rem;text-decoration:none;margin:0;transition:transform 0.15s, background 0.2s;"
+         onmouseover="this.style.background='#2a1d14';this.style.transform='translateY(-1px)'"
+         onmouseout="this.style.background='var(--marrom)';this.style.transform='none'">
+        ${iconeInstagram}
+        Siga @missaoideaosertao
+      </a>
+    </div>
+  `
+
+  const img = secao.querySelector('.evento-destaque-img img')
+  img.src = 'grupopiaui.jpeg'
+  img.alt = 'Equipe da Missão Ide ao Sertão'
+  img.style.objectFit = 'cover'
+}
+
 // Botão inscrever no evento — verifica se está logado
 async function configurarBtnEvento() {
   const { data: { user } } = await supabase.auth.getUser()
   const btn = document.getElementById('btn-inscrever-evento')
+  if (!btn) return
   if (user) {
     btn.href = 'painel.html'
   } else {
