@@ -54,6 +54,7 @@ async function carregarProximoEvento() {
 // Visual da seção quando não existe evento ativo
 function mostrarSemEvento() {
   const secao = document.getElementById('proximo-evento')
+  secao.classList.add('sem-evento')
   secao.querySelector('.section-label').textContent = 'Fique atento'
   secao.querySelector('.section-title').textContent = 'O próximo impacto já está no coração de Deus'
 
@@ -69,11 +70,11 @@ function mostrarSemEvento() {
   const info = secao.querySelector('.evento-destaque-info')
   info.innerHTML = `
     <h3 style="text-align:left;">Em breve novo evento!</h3>
-    <blockquote style="border-left:3px solid var(--amarelo);padding:0.2rem 0 0.2rem 1rem;margin:0 0 1.5rem;">
+    <blockquote class="evento-versiculo" style="border-left:3px solid var(--amarelo);padding:0.2rem 0 0.2rem 1rem;">
       <p style="font-family:'EB Garamond',serif;font-size:1.15rem;font-style:italic;color:var(--texto);line-height:1.5;margin:0 0 0.3rem;">"Intão disse Jesus: na verdade a roça é grande, mas os cabra macho são bem pouquim."</p>
       <cite style="font-style:normal;font-size:0.8rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--terracota);">Mateus 9:37</cite>
     </blockquote>
-    <div style="display:flex;flex-wrap:wrap;gap:0.8rem;">
+    <div class="evento-acoes" style="display:flex;flex-wrap:wrap;gap:0.8rem;">
       <a href="https://wa.me/5574998109982?text=${mensagemZap}" target="_blank" rel="noopener" class="btn-primary" style="margin:0;">Quero ser avisado do próximo impacto</a>
       <a href="https://www.instagram.com/missaoideaosertao" target="_blank" rel="noopener"
          style="display:inline-flex;align-items:center;gap:0.5rem;background:var(--marrom);color:var(--amarelo);border:2px solid var(--marrom);padding:0.8rem 1.6rem;border-radius:4px;font-weight:600;font-size:0.95rem;text-decoration:none;margin:0;transition:transform 0.15s, background 0.2s;"

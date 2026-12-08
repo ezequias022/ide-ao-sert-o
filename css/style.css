@@ -658,3 +658,13 @@ section { padding: 5rem 2rem; }
   padding-bottom: 0.5rem;
   border-bottom: 2px solid var(--amarelo);
 }
+/* Seção "próximo evento" sem evento ativo — ordem no celular */
+.evento-versiculo { margin: 0 0 1.5rem; }
+
+@media (max-width: 768px) {
+  .proximo-evento.sem-evento .evento-destaque-info { display: contents; }
+  .proximo-evento.sem-evento .evento-destaque-info h3 { order: 1; margin-bottom: 0; }
+  .proximo-evento.sem-evento .evento-versiculo { order: 2; margin: 0; }
+  .proximo-evento.sem-evento .evento-destaque-img { order: 3; }
+  .proximo-evento.sem-evento .evento-acoes { order: 4; }
+}
